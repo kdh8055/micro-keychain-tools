@@ -12,7 +12,7 @@
     .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
     h1 { font-size: 28px; margin: 0 0 8px; }
     .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
-    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    .grid { display: grid; grid-template-columns: 330px 1fr; gap: 20px; }
     @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
     .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
     .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
@@ -20,12 +20,15 @@
     .unit-toggle button.active { background: #38bdf8; color: #05131c; }
     label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
     input[type="text"], input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
+    input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    .val { color: #38bdf8; font-weight: 700; }
     .check-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
     .dl-btn { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #38bdf8; color: #05131c; font-weight: 700; font-size: 14px; cursor: pointer; }
     .dl-btn:hover { opacity: 0.9; }
     .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
-    .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: auto; }
-    .preview svg { max-width: 100%; max-height: 420px; height: auto; }
+    .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 380px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+    .preview svg { max-width: 100%; max-height: 440px; height: auto; }
+    .divider { border: 0; border-top: 1px solid #2a2f3a; margin: 14px 0 6px; }
     .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
   </style>
 </head>
@@ -49,12 +52,6 @@
           <option value="motel">Vintage Motel Diamond</option>
         </select>
 
-        <label for="labelText">Engrave Text (Optional)</label>
-        <input id="labelText" type="text" value="ALEX KIM" />
-
-        <label for="subText">Sub Text (Optional)</label>
-        <input id="subText" type="text" value="CLASS 3-B" />
-
         <label for="width"><span id="lblWidth">Width (mm)</span></label>
         <input id="width" type="number" step="any" value="80" min="15" />
 
@@ -66,6 +63,23 @@
 
         <label class="check-row"><input id="showHole" type="checkbox" checked /> Include Key Ring Hole</label>
         <label class="check-row"><input id="showText" type="checkbox" checked /> Include Engrave Text</label>
+
+        <hr class="divider" />
+
+        <label for="labelText">Main Text (Grows Upward)</label>
+        <input id="labelText" type="text" value="ALEX KIM" />
+
+        <label for="mainSize">Main Text Size <span class="val" id="mainSizeVal">18 pt</span></label>
+        <input id="mainSize" type="range" min="6" max="42" step="0.5" value="18" />
+
+        <label for="subText">Sub Text (Grows Downward)</label>
+        <input id="subText" type="text" value="CLASS 3-B" />
+
+        <label for="subSize">Sub Text Size <span class="val" id="subSizeVal">10 pt</span></label>
+        <input id="subSize" type="range" min="4" max="28" step="0.5" value="10" />
+
+        <label for="lineGap">Center Gap <span class="val" id="lineGapVal">4 pt</span></label>
+        <input id="lineGap" type="range" min="0" max="24" step="0.5" value="4" />
 
         <button class="dl-btn" id="dl">Download Laser SVG</button>
         <div class="note">Red stroke (#ff0000) = Cut · Black text = Engrave. Sized in exact pt for Glowforge, xTool, LightBurn &amp; Illustrator.</div>
@@ -106,6 +120,9 @@
     const shapeEl = document.getElementById("shape");
     const textEl = document.getElementById("labelText");
     const subEl = document.getElementById("subText");
+    const mainSizeEl = document.getElementById("mainSize");
+    const subSizeEl = document.getElementById("subSize");
+    const lineGapEl = document.getElementById("lineGap");
     const wEl = document.getElementById("width");
     const hEl = document.getElementById("height");
     const holeEl = document.getElementById("holeDia");
@@ -119,14 +136,7 @@
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function fitFontSize(text, desiredSize, maxWidth) {
-      const estWidth = Math.max(1, text.length) * desiredSize * 0.56;
-      if (estWidth <= maxWidth) return desiredSize;
-      return Math.max(4.0, (desiredSize * maxWidth) / estWidth);
-    }
-
-    function centeredText(centerX, centerY, fontSize, fontWeight, fill, text) {
-      const baselineY = centerY + fontSize * 0.35;
+    function textAtBaseline(centerX, baselineY, fontSize, fontWeight, fill, text) {
       return `<text x="${centerX.toFixed(2)}" y="${baselineY.toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="${fontSize.toFixed(2)}" font-weight="${fontWeight}" fill="${fill}" text-anchor="middle" style="text-anchor:middle;">${escapeXml(text)}</text>`;
     }
 
@@ -161,6 +171,14 @@
       const hMm = shape === "circle" ? wMm : Math.max(15, toMm(hEl.value));
       const holeDiaMm = Math.max(1.5, Math.min(Math.min(wMm, hMm) * 0.25, toMm(holeEl.value)));
 
+      const mainFs = parseFloat(mainSizeEl.value) || 18;
+      const subFs = parseFloat(subSizeEl.value) || 10;
+      const gap = parseFloat(lineGapEl.value) || 4;
+
+      document.getElementById("mainSizeVal").textContent = `${mainFs} pt`;
+      document.getElementById("subSizeVal").textContent = `${subFs} pt`;
+      document.getElementById("lineGapVal").textContent = `${gap} pt`;
+
       const w = wMm * MM_TO_PT;
       const h = hMm * MM_TO_PT;
       const pad = 4 * MM_TO_PT;
@@ -175,14 +193,12 @@
       let holeY = hr + 4 * MM_TO_PT;
       let textCenterX = cx;
       let textCenterY = cy;
-      let safeMaxW = w * 0.72;
 
       if (shape === "circle") {
         outer = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(w / 2).toFixed(2)}" />`;
         holeX = cx;
         holeY = hr + 4 * MM_TO_PT;
         textCenterY = showHoleEl.checked ? cy + hr * 0.8 : cy;
-        safeMaxW = w * 0.65;
       } else if (shape === "capsule") {
         const r = Math.min(w, h) / 2;
         outer = `<rect x="0" y="0" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${r.toFixed(2)}" ry="${r.toFixed(2)}" />`;
@@ -190,7 +206,6 @@
         holeY = cy;
         if (showHoleEl.checked) {
           textCenterX = (holeX + hr + w - 4 * MM_TO_PT) / 2;
-          safeMaxW = (w - (holeX + hr) - 6 * MM_TO_PT) * 0.92;
         }
       } else if (shape === "motel") {
         const midX = w / 2;
@@ -200,9 +215,6 @@
         holeY = midY;
         if (showHoleEl.checked) {
           textCenterX = cx + hr * 0.4;
-          safeMaxW = w * 0.56;
-        } else {
-          safeMaxW = w * 0.62;
         }
       } else {
         const r = Math.min(w, h) * 0.16;
@@ -211,7 +223,6 @@
         holeY = cy;
         if (showHoleEl.checked) {
           textCenterX = (holeX + hr + w - 4 * MM_TO_PT) / 2;
-          safeMaxW = (w - (holeX + hr) - 6 * MM_TO_PT) * 0.92;
         }
       }
 
@@ -224,17 +235,18 @@
         const t1 = textEl.value.trim();
         const t2 = subEl.value.trim();
         if (t1 && t2) {
-          const fs1 = fitFontSize(t1, Math.min(h * 0.24, 22), safeMaxW);
-          const fs2 = fitFontSize(t2, Math.min(h * 0.14, 13), safeMaxW);
-          const gap = Math.max(3, h * 0.06);
+          // 윗 글씨: 중앙 기준선 위(textCenterY - gap/2)에 바닥을 고정하고 위로 성장
+          const topBaselineY = textCenterY - gap / 2 - mainFs * 0.08;
+          // 아래 글씨: 중앙 기준선 아래(textCenterY + gap/2)에 상단을 고정하고 아래로 성장
+          const botBaselineY = textCenterY + gap / 2 + subFs * 0.72;
           textMarkup = [
-            centeredText(textCenterX, textCenterY - fs2 * 0.5 - gap * 0.5, fs1, "bold", "#000000", t1),
-            centeredText(textCenterX, textCenterY + fs1 * 0.5 + gap * 0.5, fs2, "normal", "#333333", t2)
+            textAtBaseline(textCenterX, topBaselineY, mainFs, "bold", "#000000", t1),
+            textAtBaseline(textCenterX, botBaselineY, subFs, "normal", "#333333", t2)
           ].join("\n      ");
-        } else if (t1 || t2) {
-          const only = t1 || t2;
-          const fs = fitFontSize(only, Math.min(h * 0.26, 24), safeMaxW);
-          textMarkup = centeredText(textCenterX, textCenterY, fs, "bold", "#000000", only);
+        } else if (t1) {
+          textMarkup = textAtBaseline(textCenterX, textCenterY + mainFs * 0.35, mainFs, "bold", "#000000", t1);
+        } else if (t2) {
+          textMarkup = textAtBaseline(textCenterX, textCenterY + subFs * 0.35, subFs, "normal", "#333333", t2);
         }
       }
 
@@ -258,7 +270,7 @@
       previewEl.innerHTML = buildSVG();
     }
 
-    [shapeEl, textEl, subEl, wEl, hEl, holeEl, showHoleEl, showTextEl].forEach(el => el.addEventListener("input", render));
+    [shapeEl, textEl, subEl, mainSizeEl, subSizeEl, lineGapEl, wEl, hEl, holeEl, showHoleEl, showTextEl].forEach(el => el.addEventListener("input", render));
     render();
 
     document.getElementById("dl").addEventListener("click", () => {
