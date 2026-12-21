@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="hgCeyUtpAJscBs4iMAGOwGsks7_qC5PuYllgiBPliyA" />
+  <title>Free Valet Key Tag Blank SVG Generator</title>
+  <meta name="description" content="Parking and valet key tag blank SVG generator." />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
+    .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
+    .unit-toggle button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: transparent; color: #9aa3b2; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .unit-toggle button.active { background: #38bdf8; color: #05131c; }
+    label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+    .dl-btn { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #38bdf8; color: #05131c; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .dl-btn:hover { opacity: 0.9; }
+    .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
+    .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+    .preview svg { max-width: 100%; max-height: 420px; height: auto; }
+    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Valet Key Tag Blank SVG Generator</h1>
+    <p class="sub">Generate exact acrylic keychain blanks, pet ID tags, and hotel motel fobs in seconds. 100% browser-based — no uploads required.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="unit-toggle" role="group" aria-label="Measurement Unit">
+          <button type="button" id="btnMm" class="active">mm</button>
+          <button type="button" id="btnIn">in (inch)</button>
+        </div>
+
+        <label for="shape">Tag Shape</label>
+        <select id="shape">
+          <option value="rounded" selected>Rounded Rectangle</option>
+          <option value="capsule">Pill / Capsule</option>
+          <option value="circle">Circle Disc</option>
+          <option value="motel">Vintage Motel Diamond</option>
+        </select>
+
+        <label for="labelText">Engrave Text (Optional)</label>
+        <input id="labelText" type="text" value="VALET" />
+
+        <label for="subText">Sub Text (Optional)</label>
+        <input id="subText" type="text" value="BAY 04" />
+
+        <label for="width"><span id="lblWidth">Width (mm)</span></label>
+        <input id="width" type="number" step="any" value="70" min="15" />
+
+        <label for="height"><span id="lblHeight">Height (mm)</span></label>
+        <input id="height" type="number" step="any" value="35" min="15" />
+
+        <label for="holeDia"><span id="lblHole">Key Ring Hole Diameter (mm)</span></label>
+        <input id="holeDia" type="number" step="any" value="4" min="1.5" />
+
+        <label class="check-row"><input id="showHole" type="checkbox" checked /> Include Key Ring Hole</label>
+        <label class="check-row"><input id="showText" type="checkbox" checked /> Include Engrave Text</label>
+
+        <button class="dl-btn" id="dl">Download Laser SVG</button>
+        <div class="note">Red stroke (#ff0000) = Cut · Black text = Engrave. Sized in exact pt for Glowforge, xTool, LightBurn &amp; Illustrator.</div>
+      </div>
+
+      <div class="card">
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;font-size:12px;line-height:1.8;color:#9aa3b2;"><strong>More Keychain &amp; Tag SVGs:</strong> <a href="/templates/motel-keychain-blank-svg.html" style="color:#38bdf8;text-decoration:none;">Vintage Motel Keychain Blank SVG</a> · <a href="/templates/circle-acrylic-keychain-svg.html" style="color:#38bdf8;text-decoration:none;">Circle Acrylic Keychain Blank SVG</a> · <a href="/templates/pill-capsule-keychain-svg.html" style="color:#38bdf8;text-decoration:none;">Capsule Pill Keychain SVG</a> · <a href="/templates/pet-id-tag-svg-free.html" style="color:#38bdf8;text-decoration:none;">Pet ID Name Tag SVG</a> · <a href="/templates/luggage-tag-blank-svg.html" style="color:#38bdf8;text-decoration:none;">Luggage Tag Blank SVG</a> · <a href="/templates/hotel-key-fob-svg-maker.html" style="color:#38bdf8;text-decoration:none;">Hotel Room Key Fob SVG</a> · <a href="/templates/rounded-rect-keychain-svg.html" style="color:#38bdf8;text-decoration:none;">Rounded Rectangle Keychain SVG Maker</a> · <a href="/templates/bag-name-tag-svg-generator.html" style="color:#38bdf8;text-decoration:none;">Backpack & Bag Name Tag SVG</a> · <a href="/templates/mini-disc-keychain-35mm.html" style="color:#38bdf8;text-decoration:none;">Mini 35mm Disc Keychain SVG Template</a> · <a href="/templates/large-motel-fob-100mm.html" style="color:#38bdf8;text-decoration:none;">Large Motel Key Fob 100mm SVG</a> · <a href="/templates/wooden-keychain-blank-svg.html" style="color:#38bdf8;text-decoration:none;">Wooden Keychain Blank SVG</a> · <a href="/templates/leather-key-fob-pattern-svg.html" style="color:#38bdf8;text-decoration:none;">Leather Key Fob Tag SVG Template</a> · <a href="/templates/dog-collar-tag-round-svg.html" style="color:#38bdf8;text-decoration:none;">Round Dog Collar Tag SVG</a> · <a href="/templates/office-key-tag-numbered-svg.html" style="color:#38bdf8;text-decoration:none;">Office Key Tag SVG</a> · <a href="/templates/airbnb-keychain-tag-svg.html" style="color:#38bdf8;text-decoration:none;">Airbnb Guest Keychain SVG Maker</a> · <a href="/templates/acrylic-ornament-disc-75mm.html" style="color:#38bdf8;text-decoration:none;">75mm Acrylic Ornament Disc SVG</a> · <a href="/templates/gym-locker-key-tag-svg.html" style="color:#38bdf8;text-decoration:none;">Gym Locker Key Tag SVG Maker</a> · <a href="/templates/valet-key-tag-blank-svg.html" style="color:#38bdf8;text-decoration:none;">Valet Key Tag Blank SVG</a> · <a href="/templates/square-corner-keychain-svg.html" style="color:#38bdf8;text-decoration:none;">Compact Keychain Tag 45x45mm SVG</a> · <a href="/templates/gift-tag-blank-rounded-svg.html" style="color:#38bdf8;text-decoration:none;">Printable Gift & Favor Tag SVG</a></div>
+    <!-- Future AdSense / Gumroad slot -->
+    <div class="monetize-box">
+      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
+        Need 30+ Ready-to-Cut Keychain &amp; Tag Templates? Or Support This Tool
+      </div>
+      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
+        Get commercial-ready acrylic keychain blanks, motel fobs, and pet tag packs in Adobe Illustrator (.AI) &amp; SVG formats.
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://kdhorizon20.gumroad.com/l/keychain-pack" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#ff90e8; color:#111; font-weight:700; font-size:14px; text-decoration:none;">
+          Get 30+ AI &amp; SVG Templates ($3.99) &rarr;
+        </a>
+        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
+          Tip via PayPal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MM_PER_IN = 25.4;
+    const MM_TO_PT = 2.83464567;
+    let unit = "mm";
+
+    const shapeEl = document.getElementById("shape");
+    const textEl = document.getElementById("labelText");
+    const subEl = document.getElementById("subText");
+    const wEl = document.getElementById("width");
+    const hEl = document.getElementById("height");
+    const holeEl = document.getElementById("holeDia");
+    const showHoleEl = document.getElementById("showHole");
+    const showTextEl = document.getElementById("showText");
+    const btnMm = document.getElementById("btnMm");
+    const btnIn = document.getElementById("btnIn");
+    const previewEl = document.getElementById("preview");
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function fitFontSize(text, desiredSize, maxWidth) {
+      const estWidth = Math.max(1, text.length) * desiredSize * 0.56;
+      if (estWidth <= maxWidth) return desiredSize;
+      return Math.max(4.0, (desiredSize * maxWidth) / estWidth);
+    }
+
+    function centeredText(centerX, centerY, fontSize, fontWeight, fill, text) {
+      const baselineY = centerY + fontSize * 0.35;
+      return `<text x="${centerX.toFixed(2)}" y="${baselineY.toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="${fontSize.toFixed(2)}" font-weight="${fontWeight}" fill="${fill}" text-anchor="middle" style="text-anchor:middle;">${escapeXml(text)}</text>`;
+    }
+
+    function setUnit(nextUnit) {
+      if (unit === nextUnit) return;
+      const factor = nextUnit === "in" ? (1 / MM_PER_IN) : MM_PER_IN;
+      [wEl, hEl, holeEl].forEach(el => {
+        const val = parseFloat(el.value);
+        if (!isNaN(val)) el.value = (val * factor).toFixed(nextUnit === "in" ? 2 : 1).replace(/\.0$/, "");
+      });
+      unit = nextUnit;
+      btnMm.classList.toggle("active", unit === "mm");
+      btnIn.classList.toggle("active", unit === "in");
+      const u = unit === "in" ? "in" : "mm";
+      document.getElementById("lblWidth").textContent = `Width (${u})`;
+      document.getElementById("lblHeight").textContent = `Height (${u})`;
+      document.getElementById("lblHole").textContent = `Key Ring Hole Diameter (${u})`;
+      render();
+    }
+
+    btnMm.addEventListener("click", () => setUnit("mm"));
+    btnIn.addEventListener("click", () => setUnit("in"));
+
+    function toMm(val) {
+      const n = parseFloat(val) || 0;
+      return unit === "in" ? n * MM_PER_IN : n;
+    }
+
+    function buildSVG() {
+      const shape = shapeEl.value;
+      const wMm = Math.max(15, toMm(wEl.value));
+      const hMm = shape === "circle" ? wMm : Math.max(15, toMm(hEl.value));
+      const holeDiaMm = Math.max(1.5, Math.min(Math.min(wMm, hMm) * 0.25, toMm(holeEl.value)));
+
+      const w = wMm * MM_TO_PT;
+      const h = hMm * MM_TO_PT;
+      const pad = 4 * MM_TO_PT;
+      const totalW = w + pad * 2;
+      const totalH = h + pad * 2;
+      const cx = w / 2;
+      const cy = h / 2;
+      const hr = (holeDiaMm / 2) * MM_TO_PT;
+
+      let outer = "";
+      let holeX = cx;
+      let holeY = hr + 4 * MM_TO_PT;
+      let textCenterX = cx;
+      let textCenterY = cy;
+      let safeMaxW = w * 0.72;
+
+      if (shape === "circle") {
+        outer = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(w / 2).toFixed(2)}" />`;
+        holeX = cx;
+        holeY = hr + 4 * MM_TO_PT;
+        textCenterY = showHoleEl.checked ? cy + hr * 0.8 : cy;
+        safeMaxW = w * 0.65;
+      } else if (shape === "capsule") {
+        const r = Math.min(w, h) / 2;
+        outer = `<rect x="0" y="0" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${r.toFixed(2)}" ry="${r.toFixed(2)}" />`;
+        holeX = hr + 4.5 * MM_TO_PT;
+        holeY = cy;
+        if (showHoleEl.checked) {
+          textCenterX = (holeX + hr + w - 4 * MM_TO_PT) / 2;
+          safeMaxW = (w - (holeX + hr) - 6 * MM_TO_PT) * 0.92;
+        }
+      } else if (shape === "motel") {
+        const midX = w / 2;
+        const midY = h / 2;
+        outer = `<polygon points="${midX.toFixed(2)},0 ${w.toFixed(2)},${midY.toFixed(2)} ${midX.toFixed(2)},${h.toFixed(2)} 0,${midY.toFixed(2)}" />`;
+        holeX = hr + 6 * MM_TO_PT;
+        holeY = midY;
+        if (showHoleEl.checked) {
+          textCenterX = cx + hr * 0.4;
+          safeMaxW = w * 0.56;
+        } else {
+          safeMaxW = w * 0.62;
+        }
+      } else {
+        const r = Math.min(w, h) * 0.16;
+        outer = `<rect x="0" y="0" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${r.toFixed(2)}" ry="${r.toFixed(2)}" />`;
+        holeX = hr + 4.5 * MM_TO_PT;
+        holeY = cy;
+        if (showHoleEl.checked) {
+          textCenterX = (holeX + hr + w - 4 * MM_TO_PT) / 2;
+          safeMaxW = (w - (holeX + hr) - 6 * MM_TO_PT) * 0.92;
+        }
+      }
+
+      const holeMarkup = showHoleEl.checked
+        ? `<circle cx="${holeX.toFixed(2)}" cy="${holeY.toFixed(2)}" r="${hr.toFixed(2)}" />`
+        : "";
+
+      let textMarkup = "";
+      if (showTextEl.checked) {
+        const t1 = textEl.value.trim();
+        const t2 = subEl.value.trim();
+        if (t1 && t2) {
+          const fs1 = fitFontSize(t1, Math.min(h * 0.24, 22), safeMaxW);
+          const fs2 = fitFontSize(t2, Math.min(h * 0.14, 13), safeMaxW);
+          const gap = Math.max(3, h * 0.06);
+          textMarkup = [
+            centeredText(textCenterX, textCenterY - fs2 * 0.5 - gap * 0.5, fs1, "bold", "#000000", t1),
+            centeredText(textCenterX, textCenterY + fs1 * 0.5 + gap * 0.5, fs2, "normal", "#333333", t2)
+          ].join("\n      ");
+        } else if (t1 || t2) {
+          const only = t1 || t2;
+          const fs = fitFontSize(only, Math.min(h * 0.26, 24), safeMaxW);
+          textMarkup = centeredText(textCenterX, textCenterY, fs, "bold", "#000000", only);
+        }
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW.toFixed(2)}" height="${totalH.toFixed(2)}" viewBox="0 0 ${totalW.toFixed(2)} ${totalH.toFixed(2)}">
+  <style type="text/css">
+    text { text-anchor: middle; }
+  </style>
+  <g transform="translate(${pad.toFixed(2)}, ${pad.toFixed(2)})">
+    <g id="CUT_LINE" fill="none" stroke="#ff0000" stroke-width="0.85">
+      ${outer}
+      ${holeMarkup}
+    </g>
+    <g id="EDITABLE_TEXT">
+      ${textMarkup}
+    </g>
+  </g>
+</svg>`;
+    }
+
+    function render() {
+      previewEl.innerHTML = buildSVG();
+    }
+
+    [shapeEl, textEl, subEl, wEl, hEl, holeEl, showHoleEl, showTextEl].forEach(el => el.addEventListener("input", render));
+    render();
+
+    document.getElementById("dl").addEventListener("click", () => {
+      const svg = buildSVG();
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const wMm = Math.round(toMm(wEl.value));
+      const hMm = shapeEl.value === "circle" ? wMm : Math.round(toMm(hEl.value));
+      a.download = `keychain-${shapeEl.value}-${wMm}x${hMm}mm.svg`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
