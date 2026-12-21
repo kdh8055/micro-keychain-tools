@@ -18,6 +18,10 @@
     .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
     .unit-toggle button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: transparent; color: #9aa3b2; font-weight: 700; font-size: 13px; cursor: pointer; }
     .unit-toggle button.active { background: #38bdf8; color: #05131c; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .section-title { font-size: 12px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.4px; }
+    .reset-btn { padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid #334155; background: #0f1115; color: #9aa3b2; cursor: pointer; }
+    .reset-btn:hover { color: #eef1f5; border-color: #38bdf8; }
     label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
     input[type="text"], input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
     input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
@@ -28,7 +32,7 @@
     .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
     .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 380px; display: flex; align-items: center; justify-content: center; overflow: auto; }
     .preview svg { max-width: 100%; max-height: 440px; height: auto; }
-    .divider { border: 0; border-top: 1px solid #2a2f3a; margin: 14px 0 6px; }
+    .divider { border: 0; border-top: 1px solid #2a2f3a; margin: 16px 0 12px; }
     .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
   </style>
 </head>
@@ -42,6 +46,11 @@
         <div class="unit-toggle" role="group" aria-label="Measurement Unit">
           <button type="button" id="btnMm" class="active">mm</button>
           <button type="button" id="btnIn">in (inch)</button>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">Tag Size &amp; Shape</span>
+          <button type="button" class="reset-btn" id="resetSize">Reset</button>
         </div>
 
         <label for="shape">Tag Shape</label>
@@ -65,6 +74,11 @@
         <label class="check-row"><input id="showText" type="checkbox" checked /> Include Engrave Text</label>
 
         <hr class="divider" />
+
+        <div class="section-head">
+          <span class="section-title">Text &amp; Spacing</span>
+          <button type="button" class="reset-btn" id="resetText">Reset</button>
+        </div>
 
         <label for="labelText">Main Text (Grows Upward)</label>
         <input id="labelText" type="text" value="VALET" />
@@ -131,6 +145,41 @@
     const btnMm = document.getElementById("btnMm");
     const btnIn = document.getElementById("btnIn");
     const previewEl = document.getElementById("preview");
+
+    // 기본값 저장
+    const DEFAULTS = {
+      shape: "rounded",
+      wMm: 70,
+      hMm: 35,
+      holeMm: 4,
+      showHole: true,
+      showText: true,
+      mainText: "ROOM 204",
+      mainSize: 18,
+      subText: "STUDIO KEYS",
+      subSize: 10,
+      lineGap: 4
+    };
+
+    document.getElementById("resetSize").addEventListener("click", () => {
+      shapeEl.value = DEFAULTS.shape;
+      const factor = unit === "in" ? (1 / MM_PER_IN) : 1;
+      wEl.value = unit === "in" ? (DEFAULTS.wMm * factor).toFixed(2) : DEFAULTS.wMm;
+      hEl.value = unit === "in" ? (DEFAULTS.hMm * factor).toFixed(2) : DEFAULTS.hMm;
+      holeEl.value = unit === "in" ? (DEFAULTS.holeMm * factor).toFixed(2) : DEFAULTS.holeMm;
+      showHoleEl.checked = DEFAULTS.showHole;
+      showTextEl.checked = DEFAULTS.showText;
+      render();
+    });
+
+    document.getElementById("resetText").addEventListener("click", () => {
+      textEl.value = DEFAULTS.mainText;
+      mainSizeEl.value = DEFAULTS.mainSize;
+      subEl.value = DEFAULTS.subText;
+      subSizeEl.value = DEFAULTS.subSize;
+      lineGapEl.value = DEFAULTS.lineGap;
+      render();
+    });
 
     function escapeXml(str) {
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -235,9 +284,7 @@
         const t1 = textEl.value.trim();
         const t2 = subEl.value.trim();
         if (t1 && t2) {
-          // 윗 글씨: 중앙 기준선 위(textCenterY - gap/2)에 바닥을 고정하고 위로 성장
           const topBaselineY = textCenterY - gap / 2 - mainFs * 0.08;
-          // 아래 글씨: 중앙 기준선 아래(textCenterY + gap/2)에 상단을 고정하고 아래로 성장
           const botBaselineY = textCenterY + gap / 2 + subFs * 0.72;
           textMarkup = [
             textAtBaseline(textCenterX, topBaselineY, mainFs, "bold", "#000000", t1),
